@@ -897,7 +897,11 @@
     const tunnelTopDoc = window.scrollY + rect.top;
     const scrollable = Math.max(1, whereTunnel.offsetHeight - window.innerHeight);
     const targetScrollY = tunnelTopDoc + (stepIdx / 2) * scrollable;
-    window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+    if (lenis) {
+      lenis.scrollTo(targetScrollY, { duration: 0.9 });
+    } else {
+      window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+    }
     setTunnelTarget(stepIdx);
   }
 

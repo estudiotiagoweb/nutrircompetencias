@@ -33,10 +33,12 @@
 
 /* =====================================================
    HIDE NATIVE BROWSER SCROLLBAR COMPLETELY
-   (Replaced by Concept 2: Anthropometric & Clinical Bio-Marker Tape!)
+   (Cross-Browser: Chrome, Edge, Safari, Firefox, iOS, Android)
    ===================================================== */
 html {
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overscroll-behavior: none;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -59,13 +61,15 @@ html.lenis body {
 
 body {
   margin: 0;
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 1rem;
   line-height: 1.55;
   color: var(--ink-dark);
   background: var(--cream-warm);
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body.is-loading {
@@ -1621,8 +1625,10 @@ main {
 }
 
 .where-tunnel__sticky {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
+  height: 100vh;
   height: 100svh;
   display: flex;
   align-items: center;
@@ -1837,6 +1843,7 @@ main {
 
 .horizontal-garden__pin {
   position: relative;
+  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -2664,13 +2671,46 @@ main {
 }
 
 /* =====================================================
-   RESPONSIVE
+   RESPONSIVE & CROSS-DEVICE ADAPTATION
+   (13" Notebooks, iPads/Tablets, iOS/Android Phones & Reduced Motion)
    ===================================================== */
-@media (max-width: 1024px) {
-  .nav-island {
-    display: none;
+
+/* 13" / 14" Notebooks with shorter vertical viewports (e.g. 1366x768, 1280x720) */
+@media (min-width: 1025px) and (max-height: 780px) {
+  .hero-garden {
+    padding-top: 84px;
+    padding-bottom: 92px;
   }
 
+  .hero-garden__title {
+    font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+  }
+
+  .where-tunnel__sticky,
+  .horizontal-garden__pin {
+    padding-top: 72px;
+    padding-bottom: 20px;
+  }
+
+  .tunnel-rotor-3d {
+    height: 270px;
+  }
+
+  .horizontal-garden__track {
+    min-height: 340px;
+  }
+
+  .trail-station__watermark {
+    font-size: 3.4rem;
+  }
+
+  .trail-station__card {
+    padding: 20px 24px 24px;
+  }
+}
+
+/* Tablets & Small Laptops (<= 1024px) */
+@media (max-width: 1024px) {
   .hero-garden__wrap,
   .garden-ia__layout,
   .garden-mentor__wrap,
@@ -2679,19 +2719,42 @@ main {
     grid-template-columns: 1fr;
   }
 
+  .hero-island--sculpture {
+    margin-top: 12px;
+  }
+
   .arch-pod--2,
   .arch-pod--3 {
     margin-top: 0;
+  }
+
+  .why-pebble:nth-child(2) {
+    transform: none;
   }
 
   .seed-metrics {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .horizontal-garden__pin {
+    min-height: auto;
+    padding-block: 80px 90px;
+  }
+
+  .horizontal-garden__header {
+    margin-bottom: 32px;
+  }
+
+  .journey-compass {
+    align-items: flex-start;
+  }
+
   .horizontal-garden__track {
     flex-direction: column;
     width: 100%;
-    padding-inline: 20px;
+    min-height: auto;
+    gap: 32px;
+    padding-inline: clamp(18px, 4vw, 40px);
   }
 
   .horizontal-vine-svg {
@@ -2702,42 +2765,131 @@ main {
   .trail-station--up,
   .trail-station--down {
     width: 100%;
+    max-width: 620px;
     transform: none;
+  }
+
+  .horizontal-garden__footer {
+    margin-top: 36px;
   }
 }
 
+/* Portrait Tablets & Large Phones (<= 768px) */
 @media (max-width: 768px) {
   .vine-scroll {
-    right: 4px;
-    width: 34px;
-    height: min(60vh, 430px);
+    right: 2px;
+    width: 32px;
+    height: min(54vh, 390px);
+  }
+
+  .vine-traveler__pod {
+    width: 24px;
+    height: 24px;
+  }
+
+  .vine-traveler__pod svg {
+    width: 13px;
+    height: 18px;
+  }
+
+  .vine-leaf-node__sprout svg {
+    width: 17px;
+    height: 16px;
   }
 
   .organic-canopy {
-    right: 38px;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    left: 12px;
+    right: 34px;
+  }
+
+  .where-tunnel {
+    height: 215vh;
+  }
+
+  .where-tunnel__sticky {
+    padding: 76px 16px 24px;
+  }
+
+  .tunnel-stage-3d {
+    min-height: 270px;
+  }
+
+  .tunnel-rotor-3d {
+    max-width: 92vw;
+    height: 275px;
+  }
+
+  .portal-card {
+    padding: 22px 20px;
+    border-radius: 44px 56px 40px 52px;
+  }
+
+  .portal-card__depth-stamp {
+    position: static;
+    align-self: flex-start;
+    transform: none;
+    margin-top: 8px;
+    font-size: 0.72rem;
+    padding: 5px 12px;
+  }
+
+  .portal-card__title {
+    font-size: clamp(1.45rem, 5.5vw, 1.9rem);
+  }
+
+  .portal-card__desc {
+    font-size: 0.92rem;
+  }
+
+  .closing-portal__pod {
+    padding: 32px 22px;
+    border-radius: 46px 58px 44px 54px;
   }
 }
 
+/* Smartphones (<= 640px) */
 @media (max-width: 640px) {
   .canopy-brand__wordmark {
     display: none;
   }
 
   .canopy-brand {
-    padding: 9px 12px;
+    padding: 8px 11px;
   }
 
   .blooming-pod__current {
     display: none;
   }
 
+  .blooming-pod__seed {
+    padding: 8px 12px;
+  }
+
+  .seed-cta-leaf {
+    padding: 9px 14px;
+    font-size: 0.76rem;
+  }
+
+  /* Keep the Blooming Corolla 100% inside mobile viewport! */
   .blooming-pod__corolla {
-    right: -60px;
-    width: min(88vw, 310px);
+    position: fixed;
+    top: calc(64px + env(safe-area-inset-top, 0px));
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: 360px;
+    margin-left: auto;
+    transform-origin: 75% 0%;
+  }
+
+  .hero-garden {
+    padding-top: calc(82px + env(safe-area-inset-top, 0px));
+    padding-inline: 16px 34px;
   }
 
   .hero-garden__title {
-    font-size: clamp(2.25rem, 9.5vw, 3.2rem);
+    font-size: clamp(2.15rem, 9.2vw, 3.1rem);
   }
 
   .title-line--offset {
@@ -2747,14 +2899,79 @@ main {
   .btn-organic--xl,
   .hold-seed-btn {
     width: 100%;
+    text-align: center;
+  }
+
+  .sculpture-petal--orange {
+    left: 0;
+    top: -14px;
+  }
+
+  .sculpture-petal--leaf {
+    right: 0;
+    bottom: 120px;
+  }
+
+  .honey-vault-pod {
+    margin-inline: 6px;
+    padding: 14px 16px;
+    transform: none;
   }
 
   .petal-benefit {
-    transform: none;
+    transform: none !important;
   }
 
   .ai-tab {
     font-size: 0.68rem;
-    padding: 8px 2px;
+    padding: 9px 2px;
+  }
+
+  .tunnel-hud {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tunnel-hud__btn {
+    flex: 1;
+    padding: 8px 6px;
+    font-size: 0.72rem;
+    text-align: center;
+  }
+
+  .where-tunnel__bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .where-tunnel__bottom .btn-organic {
+    width: 100%;
+  }
+
+  .arch-pod {
+    border-radius: 130px 130px 36px 36px;
+    padding: 18px 18px 28px;
+  }
+
+  .faq-trigger {
+    padding: 16px 18px;
+    font-size: 1rem;
+  }
+
+  .faq-panel__inner p {
+    padding: 0 18px 18px;
+  }
+}
+
+/* Reduced Motion Accessibility Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
